@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Special Date Invite 💖</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #831843, #7c2d12);
+      background-size: 400% 400%;
+      animation: gradientFlow 10s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #popup, #finalMessage {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px 40px;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.4s ease;
+    }
+
+    #finalMessage {
+      display: none;
+      color: #3b0764;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #3b0764;
+    }
+
+    button {
+      padding: 12px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: white;
+    }
+
+    #no {
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .emoji {
+      position: fixed;
+      font-size: 26px;
+      animation: fall 4s linear infinite;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0% { top: -30px; opacity: 1; }
+      100% { top: 110vh; opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Romantic Background Music -->
+<audio id="bgMusic">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="popup">
+  <h2>Do you want to have Hot Chocolate and Churros with me? ☕🍩💖</h2>
+  <button id="yes">YES 💕</button>
+  <button id="no">NO 😏</button>
+</div>
+
+<div id="finalMessage">
+  Yayyy! ☕🍩💖  
+  <br><br>
+  See you soon for our cute chocolate & churros date! ✨
+</div>
+
+<script>
+  const popup = document.getElementById("popup");
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const finalMessage = document.getElementById("finalMessage");
+  const bgMusic = document.getElementById("bgMusic");
+
+  function movePopup() {
+    const x = Math.random() * (window.innerWidth - 340);
+    const y = Math.random() * (window.innerHeight - 220);
+    popup.style.left = x + "px";
+    popup.style.top = y + "px";
+  }
+
+  movePopup();
+  noBtn.onclick = movePopup;
+
+  yesBtn.onclick = () => {
+    popup.style.display = "none";
+    bgMusic.play();          // 🎵 Music Starts
+    startEmojiRain();       // 💖 Emoji Rain
+    showFinalMessage();     // 💌 Final Message
+  };
+
+  function showFinalMessage() {
+    finalMessage.style.display = "block";
+    finalMessage.style.left = "50%";
+    finalMessage.style.top = "50%";
+    finalMessage.style.transform = "translate(-50%, -50%)";
+  }
+
+  function startEmojiRain() {
+    const emojis = ["💖", "☕", "🍩", "🎉", "✨"];
+    for (let i = 0; i < 200; i++) {
+      const e = document.createElement("div");
+      e.className = "emoji";
+      e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      document.body.appendChild(e);
+
+      e.style.left = Math.random() * window.innerWidth + "px";
+      e.style.animationDuration = Math.random() * 2 + 3 + "s";
+    }
+  }
+</script>
+
+</body>
+</html>
