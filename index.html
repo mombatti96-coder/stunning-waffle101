@@ -1,68 +1,82 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Special Date Invite 💖</title>
+  <title>Avengers Hot Chocolate Mission</title>
   <style>
     body {
       margin: 0;
       overflow: hidden;
       font-family: "Poppins", Arial, sans-serif;
-      background: linear-gradient(135deg, #1e3a8a, #831843, #7c2d12);
-      background-size: 400% 400%;
-      animation: gradientFlow 10s ease infinite;
+      background: radial-gradient(circle at top, #1d4ed8, #020617 40%, #111827 80%);
+      background-size: 200% 200%;
+      animation: bgShift 12s ease-in-out infinite;
+      color: #e5e7eb;
     }
 
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    @keyframes bgShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
     }
 
     #popup, #finalMessage {
       position: absolute;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(15, 23, 42, 0.92);
       padding: 30px 40px;
       border-radius: 18px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.7);
       text-align: center;
       backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.5);
       animation: fadeIn 0.4s ease;
     }
 
     #finalMessage {
       display: none;
-      color: #3b0764;
       font-size: 22px;
-      font-weight: bold;
+      font-weight: 600;
     }
 
     h2 {
       margin-bottom: 20px;
-      color: #3b0764;
+      color: #e5e7eb;
+    }
+
+    .sub {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #9ca3af;
+      margin-bottom: 6px;
     }
 
     button {
       padding: 12px 30px;
       margin: 10px;
       border: none;
-      border-radius: 25px;
-      font-size: 16px;
+      border-radius: 999px;
+      font-size: 15px;
       cursor: pointer;
-      transition: 0.3s;
+      transition: 0.25s;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
 
     #yes {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      color: white;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #f9fafb;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
     }
 
     #no {
-      background: linear-gradient(135deg, #ef4444, #991b1b);
-      color: white;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #f9fafb;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
     }
 
     button:hover {
-      transform: scale(1.08);
+      transform: scale(1.07) translateY(-1px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
 
     @keyframes fadeIn {
@@ -75,32 +89,50 @@
       font-size: 26px;
       animation: fall 4s linear infinite;
       z-index: 9999;
+      pointer-events: none;
     }
 
     @keyframes fall {
-      0% { top: -30px; opacity: 1; }
-      100% { top: 110vh; opacity: 0; }
+      0% { top: -30px; opacity: 1; transform: translateX(0) rotate(0deg); }
+      100% { top: 110vh; opacity: 0; transform: translateX(40px) rotate(360deg); }
+    }
+
+    /* Subtle HUD-style glowing circle behind the card */
+    .hud-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.45), transparent 60%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: -1;
     }
   </style>
 </head>
 
 <body>
 
-<!-- 🎵 Romantic Background Music -->
+<div class="hud-glow"></div>
+
+<!-- Heroic background music (non-Marvel, just epic) -->
 <audio id="bgMusic">
   <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 </audio>
 
 <div id="popup">
-  <h2>Do you want to have Hot Chocolate and Churros with me? ☕🍩💖</h2>
-  <button id="yes">YES 💕</button>
-  <button id="no">NO 😏</button>
+  <div class="sub">S.H.I.E.L.D. PRIORITY PROMPT</div>
+  <h2>Do you want to have Hot Chocolate and Churros and a Marvel marathon? ☕🛡️</h2>
+  <button id="yes">YES – ASSEMBLE ⚡</button>
+  <button id="no">NO – I'M HYDRA 😈</button>
 </div>
 
 <div id="finalMessage">
-  Yayyy! ☕🍩💖  
-  <br><br>
-  See you soon for our cute chocolate & churros date! ✨
+  Avengers Protocol Activated. <br><br>
+  Mission: Hot Chocolate + Churros + Marvel Marathon confirmed. 🛡️⚡
 </div>
 
 <script>
@@ -111,8 +143,8 @@
   const bgMusic = document.getElementById("bgMusic");
 
   function movePopup() {
-    const x = Math.random() * (window.innerWidth - 340);
-    const y = Math.random() * (window.innerHeight - 220);
+    const x = Math.random() * (window.innerWidth - 380);
+    const y = Math.random() * (window.innerHeight - 230);
     popup.style.left = x + "px";
     popup.style.top = y + "px";
   }
@@ -122,9 +154,9 @@
 
   yesBtn.onclick = () => {
     popup.style.display = "none";
-    bgMusic.play();          // 🎵 Music Starts
-    startEmojiRain();       // 💖 Emoji Rain
-    showFinalMessage();     // 💌 Final Message
+    try { bgMusic.play(); } catch(e) {}
+    startEmojiRain();
+    showFinalMessage();
   };
 
   function showFinalMessage() {
@@ -135,7 +167,7 @@
   }
 
   function startEmojiRain() {
-    const emojis = ["💖", "☕", "🍩", "🎉", "✨"];
+    const emojis = ["🛡️", "🕷️", "⚡", "🦸‍♂️", "🦸‍♀️", "☕", "🍩"];
     for (let i = 0; i < 200; i++) {
       const e = document.createElement("div");
       e.className = "emoji";
@@ -144,6 +176,7 @@
 
       e.style.left = Math.random() * window.innerWidth + "px";
       e.style.animationDuration = Math.random() * 2 + 3 + "s";
+      e.style.animationDelay = (Math.random() * 2) + "s";
     }
   }
 </script>
